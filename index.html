@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片合成工具</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>图片合成工具</h1>
+        </header>
+
+        <main class="main-content">
+            <div class="workspace">
+                <!-- 左侧工具面板 -->
+                <div class="tool-panel">
+                    <!-- 模板上传区域 -->
+                    <div class="section" id="template-section">
+                        <h3 class="step-title active" data-step="1">
+                            <span class="step-indicator">1</span>
+                            <span class="step-text">上传模板图片</span>
+                        </h3>
+                        <div class="upload-area" id="template-upload">
+                            <div class="upload-placeholder">
+                                <svg class="upload-icon" viewBox="0 0 24 24">
+                                    <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
+                                </svg>
+                                <p>点击或拖拽上传模板图片</p>
+                                <small>支持 JPG、PNG、GIF 格式</small>
+                            </div>
+                            <input type="file" id="template-input" accept="image/*" hidden>
+                        </div>
+                    </div>
+
+                    <!-- 区域选择工具 -->
+                    <div class="section" id="selection-section" style="display: none;">
+                        <h3 class="step-title" data-step="2">
+                            <span class="step-indicator">2</span>
+                            <span class="step-text">选择替换区域</span>
+                        </h3>
+                        <div class="selection-tools">
+                            <button class="tool-btn active" id="select-tool">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12,2A2,2 0 0,1 14,4C14,4.74 13.6,5.39 13,5.73V7H14A7,7 0 0,1 21,14H22A1,1 0 0,1 23,15V18A1,1 0 0,1 22,19H21V20A2,2 0 0,1 19,22H4A2,2 0 0,1 2,20V19H1A1,1 0 0,1 0,18V15A1,1 0 0,1 1,14H2A7,7 0 0,1 9,7H10V5.73C9.4,5.39 9,4.74 9,4A2,2 0 0,1 12,2M7,10A4,4 0 0,0 3,14H4A3,3 0 0,1 7,11V10M17,10V11A3,3 0 0,1 20,14H21A4,4 0 0,0 17,10Z" />
+                                </svg>
+                                添加区域
+                            </button>
+                            <button class="tool-btn" id="clear-all-selections">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
+                                </svg>
+                                清除所有
+                            </button>
+                        </div>
+                        
+                        <!-- 区域列表 -->
+                        <div class="regions-list" id="regions-list" style="display: none;">
+                            <h4>已选择的区域</h4>
+                            <div class="regions-container" id="regions-container">
+                                <!-- 区域项目将动态添加到这里 -->
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- 预览和下载 -->
+                    <div class="section" id="result-section" style="display: none;">
+                        <h3 class="step-title" data-step="3">
+                            <span class="step-indicator">3</span>
+                            <span class="step-text">预览和下载</span>
+                        </h3>
+                        <div class="result-actions">
+                            <button class="btn btn-primary" id="generate-btn">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12,2A2,2 0 0,1 14,4C14,4.74 13.6,5.39 13,5.73V7H14A7,7 0 0,1 21,14H22A1,1 0 0,1 23,15V18A1,1 0 0,1 22,19H21V20A2,2 0 0,1 19,22H4A2,2 0 0,1 2,20V19H1A1,1 0 0,1 0,18V15A1,1 0 0,1 1,14H2A7,7 0 0,1 9,7H10V5.73C9.4,5.39 9,4.74 9,4A2,2 0 0,1 12,2Z" />
+                                </svg>
+                                生成图片
+                            </button>
+                            
+                            <!-- 格式选择和下载区域 -->
+                            <div class="download-section" id="download-section" style="display: none;">
+                                <div class="format-selector">
+                                    <label for="format-select">下载格式:</label>
+                                    <select id="format-select" class="format-select">
+                                        <option value="png">PNG (推荐)</option>
+                                        <option value="jpg">JPG</option>
+                                        <option value="svg">SVG (矢量)</option>
+                                        <option value="psd">PSD (Photoshop)</option>
+                                        <option value="ai">AI (Illustrator)</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-secondary" id="download-btn">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z" />
+                                    </svg>
+                                    下载图片
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧画布区域 -->
+                <div class="canvas-area">
+                    <div class="canvas-container">
+                        <div class="canvas-placeholder" id="canvas-placeholder">
+                            <svg class="placeholder-icon" viewBox="0 0 24 24">
+                                <path d="M8.5,13.5L11,16.5L14.5,12L19,18H5M21,19V5C21,3.89 20.1,3 19,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19Z" />
+                            </svg>
+                            <p>请先上传模板图片</p>
+                        </div>
+                        <canvas id="main-canvas" style="display: none;"></canvas>
+                        <div class="selection-overlay" id="selection-overlay" style="display: none;">
+                            <div class="selection-box" id="selection-box"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 预览弹窗 -->
+    <div class="preview-modal" id="preview-modal" style="display: none;">
+        <div class="modal-backdrop" onclick="imageGenerator.closePreviewModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>图片预览</h3>
+                <button class="modal-close-btn" onclick="imageGenerator.closePreviewModal()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="preview-image-container">
+                    <img id="preview-image" src="" alt="预览图片">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="modal-download-section">
+                    <div class="modal-format-selector">
+                        <label for="modal-format-select">下载格式:</label>
+                        <select id="modal-format-select" class="modal-format-select">
+                            <option value="png">PNG (推荐)</option>
+                            <option value="jpg">JPG</option>
+                            <option value="svg">SVG (矢量)</option>
+                            <option value="psd">PSD (Photoshop)</option>
+                            <option value="ai">AI (Illustrator)</option>
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn btn-secondary" onclick="imageGenerator.closePreviewModal()">关闭</button>
+                        <button class="btn btn-primary" onclick="imageGenerator.downloadImage()">下载图片</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

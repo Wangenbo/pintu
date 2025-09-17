@@ -1,0 +1,926 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 头部样式 */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: white;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+
+
+/* 主工作区 */
+.main-content {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.workspace {
+    display: flex;
+    min-height: 600px;
+}
+
+/* 左侧工具面板 */
+.tool-panel {
+    width: 350px;
+    background: #f8f9fa;
+    padding: 30px;
+    border-right: 1px solid #e9ecef;
+    overflow-y: auto;
+}
+
+.section {
+    margin-bottom: 30px;
+}
+
+/* 步骤标题样式 */
+.step-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+    padding: 8px 0;
+}
+
+.step-title.active {
+    color: #007bff;
+}
+
+.step-title.completed {
+    color: #28a745;
+}
+
+.step-indicator {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e9ecef;
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.step-title.active .step-indicator {
+    background: #007bff;
+    color: white;
+}
+
+.step-title.completed .step-indicator {
+    background: #28a745;
+    color: white;
+}
+
+.step-text {
+    font-weight: 600;
+}
+
+/* 上传区域样式 */
+.upload-area {
+    border: 2px dashed #cbd5e0;
+    border-radius: 12px;
+    padding: 30px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.upload-area:hover {
+    border-color: #667eea;
+    background: #f7fafc;
+}
+
+.upload-area.dragover {
+    border-color: #667eea;
+    background: #ebf8ff;
+    transform: scale(1.02);
+}
+
+.upload-area.small {
+    padding: 20px 15px;
+}
+
+.upload-placeholder {
+    pointer-events: none;
+}
+
+.upload-icon {
+    width: 48px;
+    height: 48px;
+    fill: #a0aec0;
+    margin-bottom: 12px;
+}
+
+.upload-area.small .upload-icon {
+    width: 32px;
+    height: 32px;
+}
+
+.upload-area p {
+    font-weight: 500;
+    color: #4a5568;
+    margin-bottom: 5px;
+}
+
+.upload-area small {
+    color: #718096;
+    font-size: 0.85rem;
+}
+
+/* 选择工具 */
+.selection-tools {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tool-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+}
+
+.tool-btn:hover {
+    background: #f7fafc;
+    border-color: #cbd5e0;
+}
+
+.tool-btn.active {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+.tool-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+
+
+/* 区域列表样式 */
+.regions-list {
+    margin-top: 20px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    padding: 15px;
+}
+
+.regions-list h4 {
+    margin-bottom: 12px;
+    color: #2c3e50;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.region-item {
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+    overflow: hidden;
+}
+
+.region-item:hover {
+    border-color: #cbd5e0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.region-item.active {
+    border-color: #667eea;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
+}
+
+.region-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 15px;
+    background: #f7fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.region-info {
+    flex: 1;
+}
+
+.region-material {
+    padding: 15px;
+}
+
+.region-name {
+    font-weight: 500;
+    color: #2d3748;
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+}
+
+.region-coords {
+    font-size: 0.8rem;
+    color: #718096;
+}
+
+.region-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.region-btn {
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.region-btn svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+}
+
+.region-btn.delete {
+    background: #fed7d7;
+    color: #c53030;
+}
+
+.region-btn.delete:hover {
+    background: #feb2b2;
+}
+
+.region-btn.select {
+    background: #bee3f8;
+    color: #2b6cb0;
+}
+
+.region-btn.select:hover {
+    background: #90cdf4;
+}
+
+/* 素材分配样式 */
+
+.material-item {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.material-item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.material-region-name {
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 0.95rem;
+}
+
+.material-region-coords {
+    font-size: 0.8rem;
+    color: #718096;
+}
+
+.material-upload-area {
+    border: 2px dashed #cbd5e0;
+    border-radius: 6px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.material-upload-area:hover {
+    border-color: #667eea;
+    background: #ebf8ff;
+}
+
+.material-upload-area.dragover,
+.material-upload-area.drag-over {
+    border-color: #667eea;
+    background: #ebf8ff;
+    transform: scale(1.01);
+}
+
+.material-upload-area .upload-icon {
+    width: 32px;
+    height: 32px;
+    fill: #a0aec0;
+    margin-bottom: 8px;
+}
+
+.material-upload-area p {
+    font-weight: 500;
+    color: #4a5568;
+    margin-bottom: 3px;
+    font-size: 0.9rem;
+}
+
+.material-upload-area small {
+    color: #718096;
+    font-size: 0.8rem;
+}
+
+.material-preview {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #e2e8f0;
+    width: 100%;
+}
+
+.material-preview img {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    display: block;
+    border-radius: 6px;
+}
+
+.upload-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 60px;
+    position: relative;
+    width: 100%;
+}
+
+.upload-placeholder:hover {
+    background: rgba(102, 126, 234, 0.05);
+}
+
+.upload-placeholder.drag-over {
+    background: rgba(102, 126, 234, 0.1);
+}
+
+.upload-placeholder svg {
+    width: 24px;
+    height: 24px;
+    fill: #999;
+    margin-bottom: 8px;
+}
+
+.upload-placeholder span {
+    color: #666;
+    font-size: 14px;
+    text-align: center;
+}
+
+.upload-placeholder input[type="file"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.remove-material-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 24px;
+    height: 24px;
+    background: rgba(255, 0, 0, 0.8);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+}
+
+.remove-material-btn:hover {
+    background: rgba(255, 0, 0, 1);
+}
+
+.remove-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.remove-btn:hover {
+    background: rgba(0,0,0,0.9);
+}
+
+/* 按钮样式 */
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    font-size: 0.95rem;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #5a67d8;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: #48bb78;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #38a169;
+    transform: translateY(-1px);
+}
+
+/* 下载区域样式 */
+.download-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.format-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.format-selector label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #4a5568;
+}
+
+.format-select {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    background: white;
+    font-size: 0.9rem;
+    color: #4a5568;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.format-select:hover {
+    border-color: #a0aec0;
+}
+
+.format-select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* 右侧画布区域 */
+.canvas-area {
+    flex: 1;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 600px;
+}
+
+.canvas-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.canvas-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 400px;
+    height: 300px;
+    background: #f7fafc;
+    border: 2px dashed #cbd5e0;
+    border-radius: 12px;
+    color: #a0aec0;
+    margin: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.placeholder-icon {
+    width: 64px;
+    height: 64px;
+    fill: currentColor;
+    margin-bottom: 15px;
+}
+
+.canvas-placeholder p {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+#main-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+/* 选择覆盖层 */
+.selection-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.selection-box {
+    position: absolute;
+    border: 1px dashed #dc3545;
+    background: rgba(220, 53, 69, 0.05);
+    pointer-events: none;
+    border-radius: 0;
+}
+
+/* 响应式设计已移除 */
+
+
+
+/* 加载动画 */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 成功状态 */
+.success {
+    background: #48bb78 !important;
+}
+
+.success:hover {
+    background: #38a169 !important;
+}
+
+/* 拖拽手柄样式 */
+.resize-handle {
+    position: absolute;
+    background: #fff;
+    border: 2px solid #007bff;
+    border-radius: 50%;
+    width: 8px;
+    height: 8px;
+    z-index: 1001;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.region-box:hover .resize-handle {
+    opacity: 1;
+}
+
+/* 角落手柄 */
+.resize-nw {
+    top: -4px;
+    left: -4px;
+    cursor: nw-resize;
+}
+
+.resize-ne {
+    top: -4px;
+    right: -4px;
+    cursor: ne-resize;
+}
+
+.resize-sw {
+    bottom: -4px;
+    left: -4px;
+    cursor: sw-resize;
+}
+
+.resize-se {
+    bottom: -4px;
+    right: -4px;
+    cursor: se-resize;
+}
+
+/* 边缘手柄 */
+.resize-n {
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: n-resize;
+}
+
+.resize-s {
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: s-resize;
+}
+
+.resize-w {
+    top: 50%;
+    left: -4px;
+    transform: translateY(-50%);
+    cursor: w-resize;
+}
+
+.resize-e {
+    top: 50%;
+    right: -4px;
+    transform: translateY(-50%);
+    cursor: e-resize;
+}
+/* 手柄悬停效果 */
+.resize-handle:hover {
+    background: #007bff;
+}
+
+/* 预览弹窗样式 */
+.preview-modal {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 9999 !important;
+    display: flex;
+    align-items: center !important;
+    justify-content: center !important;
+    pointer-events: auto !important;
+}
+
+.modal-backdrop {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: rgba(0, 0, 0, 0.5) !important;
+    backdrop-filter: blur(4px);
+    z-index: 1 !important;
+}
+
+.modal-content {
+    position: relative !important;
+    background: white !important;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex !important;
+    flex-direction: column !important;
+    z-index: 2 !important;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.modal-close-btn {
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close-btn:hover {
+    background: #e2e8f0;
+}
+
+.modal-close-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: #4a5568;
+}
+
+.modal-body {
+    flex: 1;
+    padding: 24px;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-image-container {
+    max-width: 100%;
+    max-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-image-container img {
+    max-width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.modal-footer {
+    padding: 20px 24px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.modal-download-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.modal-format-selector {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+}
+
+.modal-format-selector label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #4a5568;
+    white-space: nowrap;
+}
+
+.modal-format-select {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    background: white;
+    font-size: 0.9rem;
+    color: #4a5568;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 160px;
+}
+
+.modal-format-select:hover {
+    border-color: #a0aec0;
+}
+
+.modal-format-select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.btn.btn-secondary {
+    background: #e2e8f0;
+    color: #4a5568;
+    border: 1px solid #cbd5e0;
+}
+
+.btn.btn-secondary:hover {
+    background: #cbd5e0;
+    color: #2d3748;
+    border-color: #0056b3;
+    transform: scale(1.2);
+    opacity: 1 !important;
+}
